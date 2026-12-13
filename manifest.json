@@ -1,0 +1,43 @@
+{
+  "id": "language-support.rust",
+  "name": "Rust",
+  "publisher": "Dev. Sourav Chand",
+  "description": "Full Rust language server (rust-analyzer compatible) — deep lexical & structural diagnostics (unused vars/imports, unnecessary mut, missing semicolons, .unwrap() hints, format! arg checks), type-aware dot/path/postfix completions, hover docs, signature help, inlay hints, go to definition, references, rename, quick fixes, formatting, semantic tokens, Cargo tasks, and status bar controls.",
+  "version": "1.0.0",
+  "category": "Language Support",
+  "tags": ["rust", "cargo", "rust-analyzer", "lsp", "inlay-hints", "formatting", "diagnostics"],
+  "activates": ["rust"],
+  "icon": "image/icon.png",
+  "iconColor": "#DE5833",
+  "iconLetter": "Rs",
+  "main": "dist/main.js",
+  "source": "src/main.js",
+  "readme": "README.md",
+  "license": "LICENSE.txt",
+  "contributes": {
+    "languages": [
+      {
+        "id": "rust",
+        "extensions": [".rs"],
+        "aliases": ["Rust", "rust", "rs"]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rust",
+        "path": "./snippets/rust.json"
+      }
+    ],
+    "commands": [
+      { "id": "rust.lspActions", "title": "Rust: Language Server Controls", "icon": "code" },
+      { "id": "rust.startServer", "title": "Rust: Start Language Server", "icon": "play" },
+      { "id": "rust.stopServer", "title": "Rust: Stop Language Server", "icon": "debug-stop" },
+      { "id": "rust.restartServer", "title": "Rust: Restart Language Server", "icon": "refresh" },
+      { "id": "rust.selectServerMode", "title": "Rust: Switch Server Mode (Web Worker / Terminal)", "icon": "settings" },
+      { "id": "rust.formatDocument", "title": "Rust: Format Document (rustfmt)", "icon": "symbol-keyword" },
+      { "id": "rust.cargoCheck", "title": "Rust: Run Cargo Check", "icon": "check" },
+      { "id": "rust.cargoRun", "title": "Rust: Run Cargo Project", "icon": "play" }
+    ],
+    "configuration": "settings.json"
+  }
+}

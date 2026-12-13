@@ -1,0 +1,68 @@
+{
+  "Main Function": {
+    "prefix": "fnm",
+    "body": [
+      "fn main() {",
+      "    ${1:println!(\"Hello, Rust!\");}",
+      "}"
+    ],
+    "description": "Rust main function"
+  },
+  "Struct with Derive": {
+    "prefix": "struct",
+    "body": [
+      "#[derive(Debug, Clone)]",
+      "pub struct ${1:MyStruct} {",
+      "    pub ${2:name}: ${3:String},",
+      "}"
+    ],
+    "description": "Public Rust struct with Debug and Clone derives"
+  },
+  "Impl Block": {
+    "prefix": "impl",
+    "body": [
+      "impl ${1:MyStruct} {",
+      "    pub fn new(${2:name: String}) -> Self {",
+      "        Self { ${3:name} }",
+      "    }",
+      "}"
+    ],
+    "description": "Implementation block with new() constructor"
+  },
+  "Enum Definition": {
+    "prefix": "enum",
+    "body": [
+      "#[derive(Debug, Clone, PartialEq, Eq)]",
+      "pub enum ${1:MyEnum} {",
+      "    ${2:VariantA},",
+      "    ${3:VariantB}(${4:String}),",
+      "}"
+    ],
+    "description": "Rust enum definition"
+  },
+  "Match Expression": {
+    "prefix": "match",
+    "body": [
+      "match ${1:expr} {",
+      "    ${2:Ok(val)} => ${3:val},",
+      "    ${4:Err(err)} => return Err(${4:err}.into()),",
+      "}"
+    ],
+    "description": "Rust match arms template"
+  },
+  "Unit Test Module": {
+    "prefix": "tests",
+    "body": [
+      "#[cfg(test)]",
+      "mod tests {",
+      "    use super::*;",
+      "",
+      "    #[test]",
+      "    fn ${1:it_works}() {",
+      "        assert_eq!(2 + 2, 4);",
+      "    }",
+      "}"
+    ],
+    "description": "Standard Cargo unit test module"
+  }
+}

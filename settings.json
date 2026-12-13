@@ -1,0 +1,89 @@
+{
+  "lsp.rust.enabled": {
+    "title": "Enable Rust Language Features",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable Rust Language Server diagnostics, completions, inlay hints, navigation, and formatting.",
+    "subCategory": "Rust",
+    "order": 1
+  },
+  "rust.server.mode": {
+    "title": "Rust Language Server Mode",
+    "type": "select",
+    "default": "web-worker",
+    "enum": ["web-worker", "terminal"],
+    "enumDescriptions": [
+      "Built-in Rust Web Worker LSP (works offline in browser and mobile)",
+      "External rust-analyzer via Alpine (proot) / native terminal"
+    ],
+    "description": "Choose between the bundled Rust Web Worker LSP and external rust-analyzer.",
+    "subCategory": "Rust > Server",
+    "order": 2
+  },
+  "rust.statusBar.enabled": {
+    "title": "Show LSP Status Bar Item",
+    "type": "boolean",
+    "default": true,
+    "description": "Display the {Rust} language server indicator and Quick Pick controls in the status bar.",
+    "subCategory": "Rust > Status Bar",
+    "order": 3
+  },
+  "rust-analyzer.check.enable": {
+    "title": "Enable Diagnostics",
+    "type": "boolean",
+    "default": true,
+    "description": "Report syntax errors, unused variables/imports, unnecessary mutability, and lint hints.",
+    "subCategory": "Rust > Diagnostics",
+    "order": 10
+  },
+  "rust-analyzer.diagnostics.unused": {
+    "title": "Warn on Unused Variables & Imports",
+    "type": "boolean",
+    "default": true,
+    "description": "Highlight unused let bindings and unnecessary mut qualifiers.",
+    "subCategory": "Rust > Diagnostics",
+    "order": 11
+  },
+  "rust-analyzer.diagnostics.unwrapHint": {
+    "title": "Suggest ? / expect() over unwrap()",
+    "type": "boolean",
+    "default": true,
+    "description": "Show a hint when .unwrap() is used where error propagation may be safer.",
+    "subCategory": "Rust > Diagnostics",
+    "order": 12
+  },
+  "rust-analyzer.completion.postfix.enable": {
+    "title": "Postfix Completions",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable Rust postfix snippets such as .some, .ok, .err, .match, .dbg.",
+    "subCategory": "Rust > Suggest",
+    "order": 20
+  },
+  "rust-analyzer.inlayHints.typeHints.enable": {
+    "title": "Variable Type Inlay Hints",
+    "type": "boolean",
+    "default": true,
+    "description": "Show inferred type hints inline for let bindings.",
+    "subCategory": "Rust > Inlay Hints",
+    "order": 30
+  },
+  "rust-analyzer.inlayHints.parameterHints.enable": {
+    "title": "Parameter Name Inlay Hints",
+    "type": "boolean",
+    "default": true,
+    "description": "Show parameter name hints at function and method call sites.",
+    "subCategory": "Rust > Inlay Hints",
+    "order": 31
+  },
+  "rust-analyzer.rustfmt.tabSize": {
+    "title": "Indent Size",
+    "type": "number",
+    "default": 4,
+    "minimum": 2,
+    "maximum": 8,
+    "description": "Spaces per indentation level for Rust formatting (standard rustfmt uses 4).",
+    "subCategory": "Rust > Format",
+    "order": 40
+  }
+}

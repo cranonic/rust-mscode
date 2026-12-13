@@ -1,0 +1,20 @@
+{
+  "name": "language-support-rust",
+  "version": "1.0.0",
+  "type": "module",
+  "publisher": "Dev. Sourav Chand",
+  "license": "MIT",
+  "scripts": {
+    "build": "node .mscode/msce.js build",
+    "watch": "node .mscode/msce.js watch",
+    "package": "node .mscode/msce.js package",
+    "publish": "node .mscode/msce.js publish"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "archiver": "^7.0.1",
+    "prompts": "^2.4.2",
+    "semver": "^7.6.0"
+  }
+}
