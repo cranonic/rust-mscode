@@ -5,7 +5,7 @@ const RUST_LANGS = ['rust'];
 
 export function buildServerConfig() {
   return {
-    packages: ['rust', 'cargo', 'rust-analyzer'],
+    packages: ['rust', 'rust-analyzer'],
     prootPackages: ['rust', 'rust-analyzer'],
     checkCmd: 'command -v rust-analyzer >/dev/null 2>&1',
     serverCmd: 'rust-analyzer',

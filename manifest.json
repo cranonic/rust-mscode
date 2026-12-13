@@ -7,7 +7,7 @@
   "category": "Language Support",
   "tags": ["rust", "cargo", "rust-analyzer", "lsp", "inlay-hints", "formatting", "diagnostics"],
   "activates": ["rust"],
-  "icon": "image/icon.png",
+  "icon": "image/icon.svg",
   "iconColor": "#DE5833",
   "iconLetter": "Rs",
   "main": "dist/main.js",
