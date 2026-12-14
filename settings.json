@@ -10,11 +10,11 @@
   "rust.server.mode": {
     "title": "Rust Language Server Mode",
     "type": "select",
-    "default": "web-worker",
-    "enum": ["web-worker", "terminal"],
+    "default": "terminal",
+    "enum": ["terminal","web-worker"],
     "enumDescriptions": [
-      "Built-in Rust Web Worker LSP (works offline in browser and mobile)",
-      "External rust-analyzer via Alpine (proot) / native terminal"
+    "External rust-analyzer via Alpine (proot) / native terminal",
+      "Built-in Rust Web Worker LSP (not recommended)"
     ],
     "description": "Choose between the bundled Rust Web Worker LSP and external rust-analyzer.",
     "subCategory": "Rust > Server",

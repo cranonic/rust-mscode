@@ -11,16 +11,17 @@ export function buildServerConfig() {
     serverCmd: 'rust-analyzer',
     workerCode: RUST_WORKER_CODE,
     serverModeSetting: 'rust.server.mode',
-    defaultMode: 'web-worker',
+    defaultMode: 'terminal',
     resolveOptions: (settings) => {
       const s = settings || {};
+      const typeHints = s['rust-analyzer.inlayHints.typeHints.enable'] !== false;
+      const paramHints = s['rust-analyzer.inlayHints.parameterHints.enable'] !== false;
+      const checkEnabled = s['rust-analyzer.check.enable'] !== false;
       return {
         hover: s['lsp.rust.enabled'] !== false,
         completion: s['lsp.rust.enabled'] !== false,
-        linting: s['rust-analyzer.check.enable'] !== false,
-        inlayHints:
-          s['rust-analyzer.inlayHints.typeHints.enable'] !== false ||
-          s['rust-analyzer.inlayHints.parameterHints.enable'] !== false,
+        linting: checkEnabled,
+        inlayHints: typeHints || paramHints,
         semanticTokens: true,
         references: true,
         documentHighlight: true,
@@ -28,6 +29,13 @@ export function buildServerConfig() {
         codeActions: true,
         foldingRange: true,
         tabSize: s['rust-analyzer.rustfmt.tabSize'] ?? 4,
+        initializationOptions: {
+          checkOnSave: checkEnabled,
+          inlayHints: {
+            typeHints: { enable: typeHints },
+            parameterHints: { enable: paramHints },
+          },
+        },
       };
     },
   };

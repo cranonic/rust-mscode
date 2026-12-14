@@ -1,6 +1,4 @@
-# Rust Language Server for MS Code
-
-Full-featured Rust language server (with Web Worker analyzer and optional external `rust-analyzer` terminal support).
+# Rust Language Server for Mono Studio Ide.
 
 ## Features
 
